@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Mi Reina ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #ffafbd, #ffc3a0);
+      overflow-x: hidden;
+      color: #fff;
+      text-align: center;
+    }
+    h1 { margin-top: 30px; font-size: 2.5rem; }
+    .message {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 20px;
+      line-height: 1.8;
+      font-size: 1.2rem;
+    }
+    .carousel {
+      position: relative;
+      width: 80%;
+      max-width: 600px;
+      margin: 40px auto;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .carousel img { width: 100%; display: none; }
+    .carousel img.active { display: block; }
+    .countdown { margin: 40px 0; font-size: 1.5rem; font-weight: bold; }
+    .music-player { margin: 30px auto; }
+    .music-player button {
+      background: #fff; border: none; padding: 10px 20px; margin: 5px;
+      border-radius: 10px; font-size: 1rem; cursor: pointer; transition: 0.3s;
+    }
+    .music-player button:hover { background: #ff6f91; color: #fff; }
+    .heart {
+      position: fixed; width: 20px; height: 20px; background: red;
+      transform: rotate(45deg); animation: float 6s infinite; opacity: 0.6;
+      bottom: -20px;
+    }
+    .heart::before, .heart::after {
+      content: ""; position: absolute; width: 20px; height: 20px;
+      background: red; border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Para Mi Reina 💖</h1>
+  <div class="message">
+    💌 <b>El día 20 de septiembre conocí a una mujer hermosa, de hecho, unos ojos que brillaban más que el sol, una sonrisa hermosa que enamora…</b><br><br>
+    <b>Una hermosa mujer. Pasó tanto pero tanto tiempo y tantas cosas desde ese día que hoy la llamo <i>el amor de mi vida</i>, la razón de mi despertar y ser cada día mejor.</b><br><br>
+    <b>No sales de mis pensamientos.</b><br><br>
+    En este regalito quiero decirte una vez más, hasta no cansarme de decirlo, que <b style="color:#ffeb3b">te amo, te amo tanto</b> que no me alcanzarán palabras ni vidas para demostrarte lo tanto que <b style="color:#ffeb3b">te amo.</b><br><br>
+    <b>Quiero que seas la mujer que camine a mi lado por el altar y que seas la mujer que me cuide en todas mis locuras, berrinchadas y travesuras.</b><br><br>
+    <b>Quiero que nos cuidemos uno al otro para toda la vida.</b><br><br>
+    <b>Quiero que seas la última mujer que pueda llamar novia y esposa en mi vida.</b><br><br>
+    <b style="color:#ffeb3b">Te amo, reina.</b> Quédate conmigo para siempre y te haré la mujer más feliz del mundo, como tú me haces al hombre más feliz del mundo.<br><br>
+    Estas dos canciones son pocas de las que me hacen recordarte.<br><br>
+    Es solo un obsequio por la distancia, pero es poco en base a lo tanto que <b style="color:#ffeb3b">te amo.</b><br><br>
+    <i>(Je t’aime en 100 langues, mon amour)</i> 💓💓💓
+  </div>
+
+  <div class="carousel">
+    <img src="img/foto1.jpg" class="active" alt="Foto 1">
+    <img src="img/foto2.jpg" alt="Foto 2">
+    <img src="img/foto3.jpg" alt="Foto 3">
+    <img src="img/foto4.jpg" alt="Foto 4">
+    <img src="img/foto5.jpg" alt="Foto 5">
+    <img src="img/foto6.jpg" alt="Foto 6">
+    <img src="img/foto7.jpg" alt="Foto 7">
+    <img src="img/foto8.jpg" alt="Foto 8">
+    <img src="img/foto9.jpg" alt="Foto 9">
+    <img src="img/foto10.jpg" alt="Foto 10">
+    <img src="img/foto11.jpg" alt="Foto 11">
+    <img src="img/foto12.jpg" alt="Foto 12">
+    <img src="img/foto13.jpg" alt="Foto 13">
+    <img src="img/foto14.jpg" alt="Foto 14">
+    <img src="img/foto15.jpg" alt="Foto 15">
+    <img src="img/foto16.jpg" alt="Foto 16">
+    <img src="img/foto17.jpg" alt="Foto 17">
+    <img src="img/foto18.jpg" alt="Foto 18">
+    <img src="img/foto19.jpg" alt="Foto 19">
+    <img src="img/foto20.jpg" alt="Foto 20">
+  </div>
+
+  <div class="countdown" id="countdown"></div>
+
+  <div class="music-player">
+    <p>🎶 Elige una canción que me recuerda a ti:</p>
+    <button onclick="playSong('https://www.youtube.com/embed/0jvjgJZB7Fo')">Ojitos Lindos</button>
+    <button onclick="playSong('https://www.youtube.com/embed/XXXXXXXXXXX')">Reina de Mora</button>
+    <div id="player" style="margin-top:20px;"></div>
+  </div>
+
+  <script>
+    let index = 0;
+    const images = document.querySelectorAll('.carousel img');
+    setInterval(() => {
+      images[index].classList.remove('active');
+      index = (index + 1) % images.length;
+      images[index].classList.add('active');
+    }, 3000);
+
+    const startDate = new Date('2024-09-20T00:00:00');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = now - startDate;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('countdown').textContent =
+        `Han pasado ${days} días desde que empezó nuestra historia ❤️`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function playSong(url) {
+      document.getElementById('player').innerHTML =
+        `<iframe width="300" height="180" src="${url}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
